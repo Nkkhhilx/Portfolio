@@ -1,36 +1,224 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nikhil Dhiman — AI Identity Portfolio
 
-## Getting Started
+An immersive AI-powered portfolio experience built with Next.js, Tailwind CSS and cinematic interaction design.
 
-First, run the development server:
+This project is not a traditional portfolio.
+It is designed as an AI-mediated identity system that presents information through conversational UI, adaptive response rendering and intelligent system aesthetics.
+
+---
+
+## Overview
+
+The portfolio simulates an AI system trained on Nikhil Dhiman.
+
+Instead of static sections and generic portfolio layouts, the experience focuses on:
+
+* cinematic AI interaction
+* adaptive response architecture
+* immersive system presence
+* editorial typography
+* operating-system-inspired aesthetics
+* personality analysis sequences
+* modular conversational rendering
+
+The goal is to make the website feel like an intelligent digital identity reconstruction system rather than a simple developer portfolio.
+
+---
+
+## Core Features
+
+### AI Conversational Interface
+
+* Interactive AI-style chat system
+* Contextual response rendering
+* Dynamic conversational flow
+* Cinematic response choreography
+
+### Personality Analysis System
+
+* AI-driven personality dossier experience
+* Sequential scanning animations
+* Behavioral profile reconstruction
+* Classified system-report aesthetic
+
+### Adaptive Response Architecture
+
+Different query types render differently:
+
+* skills
+* projects
+* contact
+* about
+* goals
+* personality analysis
+
+Each response uses modular presentation and context-aware layouts.
+
+### Ambient AI Presence Layer
+
+* subtle system states
+* idle indicators
+* atmospheric UI behavior
+* intelligent pacing
+
+### Cinematic UI System
+
+* editorial spacing
+* restrained dark aesthetic
+* premium typography hierarchy
+* minimal futuristic design language
+
+### Responsive Experience
+
+* optimized desktop composition
+* refined mobile layouts
+* smooth scroll architecture
+* adaptive spacing system
+
+---
+
+## Tech Stack
+
+### Frontend
+
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* Framer Motion
+
+### Deployment
+
+* Vercel
+
+### Version Control
+
+* Git
+* GitHub
+
+---
+
+## Design Philosophy
+
+The project intentionally avoids:
+
+* flashy cyberpunk aesthetics
+* animation overload
+* gradient spam
+* excessive glassmorphism
+* generic AI templates
+
+The interface focuses on:
+
+* restraint
+* composition
+* cinematic pacing
+* intelligent presentation
+* immersive interaction
+
+---
+
+## Project Vision
+
+Phase 1 focused on:
+
+* interface identity
+* immersive interaction
+* cinematic AI presentation
+* adaptive response systems
+
+Future phases aim to evolve the project into:
+
+### AI Identity Engine
+
+A structured knowledge system trained specifically on Nikhil Dhiman.
+
+Planned capabilities:
+
+* semantic query understanding
+* contextual response generation
+* personality-based retrieval
+* dynamic identity reconstruction
+* adaptive conversational intelligence
+
+---
+
+## Local Development
+
+Clone the repository:
+
+```bash
+git clone <your-repository-url>
+```
+
+Navigate into the project:
+
+```bash
+cd ai-portfolio
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build production version:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+The project is deployed using Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Production deployment:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx vercel --prod
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Current Status
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Phase 1 — Stable
+
+Completed:
+
+* cinematic UI system
+* AI chat architecture
+* adaptive response rendering
+* personality analysis feature
+* ambient AI presence layer
+* mobile refinement
+* scroll architecture stabilization
+
+---
+
+## Author
+
+Nikhil Dhiman
+
+Engineering student focused on:
+
+* AI-native interfaces
+* interaction systems
+* scalable digital products
+* intelligent user experiences
+* future-facing engineering systems
+
+---
+
+## License
+
+This project is intended for personal branding, experimentation and portfolio use.
