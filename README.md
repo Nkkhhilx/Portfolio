@@ -1,224 +1,142 @@
-# Nikhil Dhiman — AI Identity Portfolio
+# AI Portfolio
 
-An immersive AI-powered portfolio experience built with Next.js, Tailwind CSS and cinematic interaction design.
+An AI-powered interactive portfolio for [Nikhil Dhiman](https://github.com/Nkkhhilx) — a conversational interface where visitors can ask about projects, skills, experience, personality, and more.
 
-This project is not a traditional portfolio.
-It is designed as an AI-mediated identity system that presents information through conversational UI, adaptive response rendering and intelligent system aesthetics.
+## Live Demo
 
----
-
-## Overview
-
-The portfolio simulates an AI system trained on Nikhil Dhiman.
-
-Instead of static sections and generic portfolio layouts, the experience focuses on:
-
-* cinematic AI interaction
-* adaptive response architecture
-* immersive system presence
-* editorial typography
-* operating-system-inspired aesthetics
-* personality analysis sequences
-* modular conversational rendering
-
-The goal is to make the website feel like an intelligent digital identity reconstruction system rather than a simple developer portfolio.
-
----
-
-## Core Features
-
-### AI Conversational Interface
-
-* Interactive AI-style chat system
-* Contextual response rendering
-* Dynamic conversational flow
-* Cinematic response choreography
-
-### Personality Analysis System
-
-* AI-driven personality dossier experience
-* Sequential scanning animations
-* Behavioral profile reconstruction
-* Classified system-report aesthetic
-
-### Adaptive Response Architecture
-
-Different query types render differently:
-
-* skills
-* projects
-* contact
-* about
-* goals
-* personality analysis
-
-Each response uses modular presentation and context-aware layouts.
-
-### Ambient AI Presence Layer
-
-* subtle system states
-* idle indicators
-* atmospheric UI behavior
-* intelligent pacing
-
-### Cinematic UI System
-
-* editorial spacing
-* restrained dark aesthetic
-* premium typography hierarchy
-* minimal futuristic design language
-
-### Responsive Experience
-
-* optimized desktop composition
-* refined mobile layouts
-* smooth scroll architecture
-* adaptive spacing system
-
----
+[Deployed on Vercel](https://yourdomain.com)
 
 ## Tech Stack
 
-### Frontend
+| Layer | Technology |
+|-------|-----------|
+| **Framework** | Next.js 16 (App Router, Static Export) |
+| **Language** | TypeScript 5 |
+| **UI Library** | React 19 |
+| **Animations** | Framer Motion 12 |
+| **Styling** | Tailwind CSS 4 |
+| **Icons** | Lucide React |
+| **Linting** | ESLint 9 + `eslint-config-next` |
+| **Deployment** | Vercel |
 
-* Next.js
-* React
-* TypeScript
-* Tailwind CSS
-* Framer Motion
+## Architecture
 
-### Deployment
-
-* Vercel
-
-### Version Control
-
-* Git
-* GitHub
-
----
-
-## Design Philosophy
-
-The project intentionally avoids:
-
-* flashy cyberpunk aesthetics
-* animation overload
-* gradient spam
-* excessive glassmorphism
-* generic AI templates
-
-The interface focuses on:
-
-* restraint
-* composition
-* cinematic pacing
-* intelligent presentation
-* immersive interaction
-
----
-
-## Project Vision
-
-Phase 1 focused on:
-
-* interface identity
-* immersive interaction
-* cinematic AI presentation
-* adaptive response systems
-
-Future phases aim to evolve the project into:
-
-### AI Identity Engine
-
-A structured knowledge system trained specifically on Nikhil Dhiman.
-
-Planned capabilities:
-
-* semantic query understanding
-* contextual response generation
-* personality-based retrieval
-* dynamic identity reconstruction
-* adaptive conversational intelligence
-
----
-
-## Local Development
-
-Clone the repository:
-
-```bash
-git clone <your-repository-url>
+```
+ai-portfolio/
+├── app/                      # Next.js App Router
+│   ├── layout.tsx            # Root layout + metadata (SEO, robots)
+│   ├── page.tsx              # Entry point (Loader → PortfolioShell)
+│   ├── globals.css           # Tailwind + custom theme tokens
+│   ├── robots.ts             # Dynamic robots.txt
+│   └── sitemap.ts            # Dynamic sitemap.xml
+├── components/
+│   ├── chat/                 # Chat interface
+│   │   ├── analysis-indicator.tsx   # Animated phase indicators
+│   │   ├── analysis-report.tsx      # Full personality dossier
+│   │   ├── analysis-sequence.tsx    # Overlay for analysis flow
+│   │   ├── chat-input.tsx           # Textarea + submit
+│   │   ├── chat-panel.tsx           # Main chat state machine
+│   │   ├── message-list.tsx         # Message rendering + animations
+│   │   ├── response-renderer.tsx    # 10 composition layouts
+│   │   ├── suggested-prompts.tsx    # Starter prompt buttons
+│   │   └── typing-indicator.tsx     # AI system state animation
+│   ├── layout/
+│   │   ├── portfolio-shell.tsx      # App wrapper + analysis orchestrator
+│   │   └── sidebar.tsx              # Profile info + social links
+│   └── ui/
+│       ├── loader.tsx               # Initial page load animation
+│       └── status-indicator.tsx     # Availability badge
+├── data/
+│   └── portfolio.ts                 # Single source of truth for all profile data
+├── lib/
+│   ├── chat-responses.ts            # Response builder engine
+│   ├── intent-detector.ts           # Keyword-based intent classification
+│   └── utils.ts                     # cn() utility (clsx + tailwind-merge)
+└── public/                          # Static assets
 ```
 
-Navigate into the project:
+## How It Works
+
+### Intent Detection Algorithm
+
+The chat uses a **two-tier keyword scoring system** to classify user queries:
+
+**Tier 1 — Synthesis Rules** (`lib/intent-detector.ts`)
+- 20+ predefined intents (e.g., `hire-pitch`, `weaknesses`, `startup-fit`, `pressure`)
+- Each intent has a list of keyword phrases and a `minScore` threshold
+- The algorithm iterates through patterns, counts keyword matches, and returns the first intent that meets the threshold
+- If no synthesis intent matches, it checks against a blocklist of irrelevant topics
+
+**Tier 2 — Response Rules** (`lib/chat-responses.ts`)
+- 8 category rules (projects, skills, soft-skills, education, certifications, contact, about, goals)
+- Uses direct keyword matching via `String.includes()`
+- Rules are ordered by specificity — narrower rules (like `soft-skills`) are placed before broader ones (like `skills`) to prevent false matches
+- First-match-wins strategy
+
+### Response Composition Engine
+
+Each response type maps to a **distinct visual composition** in `response-renderer.tsx`:
+
+| Composition | Used For | Layout Style |
+|------------|----------|-------------|
+| `editorial` | About / Bio | Large typographic title + prose paragraphs |
+| `modular` | Technical Skills | Tag cloud / pill grid |
+| `showcase` | Projects | Card-based project list |
+| `metadata` | Contact | Key-value rows with icons |
+| `dossier` | Education / Certifications | Numbered entries with metadata |
+| `mission` | Goals / Objective | Centered title + bordered content blocks |
+| `attributes` | Soft Skills | 2-column pill grid |
+| `pitch` | Synthesis answers | Editorial-style persuasive paragraphs |
+| `rejection` | Irrelevant queries | Minimal fallback text |
+| `fallback` | Unmatched queries | Generic help text |
+
+### Personality Analysis Flow
+
+The "Run Personality Scan" button triggers a **simulated 6-phase analysis**:
+1. Initializing Profile Scan
+2. Analyzing Behavioral Patterns
+3. Mapping Technical Focus
+4. Reconstructing Developer Identity
+5. Detecting Cognitive Traits
+6. Generating Final Analysis
+
+Each phase is animated with staggered indicators, followed by a completion screen and an expandable full analysis report modal.
+
+## Getting Started
 
 ```bash
-cd ai-portfolio
-```
-
-Install dependencies:
-
-```bash
+# Install dependencies
 npm install
-```
 
-Run development server:
-
-```bash
+# Run development server
 npm run dev
-```
 
-Build production version:
-
-```bash
+# Build for production
 npm run build
+
+# Lint
+npm run lint
 ```
 
----
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deployment
+## Updating Portfolio Data
 
-The project is deployed using Vercel.
+All profile information lives in a single file: `data/portfolio.ts`. To update your info:
 
-Production deployment:
+- **`profile`** — Name, title, intro, email, phone, location
+- **`socials`** — Social links (label + href)
+- **`suggestedPrompts`** — Chat starter prompts
+- **`resumeProfile`** — Objective, education, projects, hard/soft skills, certifications
 
-```bash
-npx vercel --prod
-```
+## SEO
 
----
+- `app/layout.tsx` — Metadata (title, description, OpenGraph, robots)
+- `app/robots.txt` — Allows all crawlers
+- `app/sitemap.xml` — Auto-generated sitemap
 
-## Current Status
-
-Phase 1 — Stable
-
-Completed:
-
-* cinematic UI system
-* AI chat architecture
-* adaptive response rendering
-* personality analysis feature
-* ambient AI presence layer
-* mobile refinement
-* scroll architecture stabilization
-
----
-
-## Author
-
-Nikhil Dhiman
-
-Engineering student focused on:
-
-* AI-native interfaces
-* interaction systems
-* scalable digital products
-* intelligent user experiences
-* future-facing engineering systems
-
----
+Replace `yourdomain.com` in `app/sitemap.ts` with your actual domain before deploying.
 
 ## License
 
-This project is intended for personal branding, experimentation and portfolio use.
+Private — all rights reserved.
