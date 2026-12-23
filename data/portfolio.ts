@@ -7,7 +7,6 @@ export const profile = {
   status: "Open to remote full-stack roles",
   location: "Chandigarh University",
   email: "dhimannikhil2006@gmail.com",
-  phone: "+91 7701905522",
 };
 
 export const socials = [

@@ -214,7 +214,6 @@ const responseRules: ResponseRule[] = [
           label: "Direct",
           items: [
             { primary: profile.email, label: "Email" },
-            { primary: profile.phone, label: "Phone" },
             { primary: profile.location, label: "Location" },
           ],
           content: "",

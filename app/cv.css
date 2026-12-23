@@ -48,3 +48,33 @@ figcaption button{width:31px;height:31px}
 .track{gap:2px}
 .cv .row{font-size:16px}
 }
+.scene{position:relative;width:min(100%,78svh);aspect-ratio:6/5;perspective:1200px;touch-action:pan-y;cursor:grab;user-select:none;background:radial-gradient(ellipse,#ff812112,transparent 70%)}
+.scene:active{cursor:grabbing}
+.rig,.float{width:600px;height:500px;position:absolute;transform-style:preserve-3d}
+.rig{left:50%;top:50%;margin:-250px 0 0 -300px;pointer-events:none}
+.float{animation:hovering 8s ease-in-out infinite alternate}
+@keyframes hovering{from{transform:rotateY(-4deg)}to{transform:rotateY(10deg) translateY(-12px)}}
+.block{position:absolute;transform-style:preserve-3d}
+.block>div{position:absolute;transform-origin:top left;background:currentColor;border-radius:3px;box-shadow:inset 0 0 3px #0004}
+.block>.face{width:100%;height:100%;background:linear-gradient(125deg,#fff2,transparent 60%,#0001),currentColor;border-radius:6px;overflow:hidden}
+.bezel{margin:17px;height:213px;padding:13px;background:#928979;border-radius:20px;box-shadow:inset 0 5px 6px #0007,0 2px white}
+.crt{height:100%;background:repeating-linear-gradient(#0002 0 2px,transparent 2px 4px),radial-gradient(#4c2f20,#191817);box-shadow:inset 0 0 24px #000;border-radius:24px;color:#ff9b57;display:grid;place-content:center;text-align:center;font:17px monospace;text-shadow:0 0 13px #ff843a80}
+.crt b{font:bold 78px monospace;letter-spacing:-6px}
+.crt a{text-align:left}
+.hardware{display:flex;align-items:center;color:#51473b;font:bold 16px monospace;gap:17px;margin:0 26px}
+.hardware i{margin-left:auto;width:127px;background:#282620;height:9px;border-radius:10px}
+.hardware strong{color:orangered}
+.book{text-align:center;font:bold 16px/31px monospace;color:#151413}
+.block:last-child .book{color:#393734}
+.block :is(a,button){pointer-events:auto}
+.layer,.letter{display:flex;align-items:center;gap:22px;width:100%;height:100%;color:#23211e;font:bold 24px Arial;padding:0 27px}
+.letter{height:182px;font:21px monospace}
+.cv .layer:hover,.scene a:hover{text-decoration:underline;color:#6c3316}
+.scene .explain{position:absolute;bottom:0;left:0;width:100%;justify-content:center;min-height:45px;font:14px/1.4 monospace;background:#10100fea;color:#ffd3ad}
+.cv figcaption{margin-top:12px}
+@media(max-width:760px){.scene{width:min(100%,42svh)}.scene .explain{font-size:12px;bottom:-14px}.cv figcaption{margin-top:21px}}
+@media(max-width:380px){.track{display:none}.cv .row{overflow-wrap:anywhere}.cv h1{font-size:12vw}}
+.cv{overflow-x:clip}
+.scene{overflow:clip}
+.scene .explain{bottom:0}
+@media(max-width:760px){.scene:has(.explain){padding-bottom:40px;box-sizing:content-box}.scene:has(.explain) .rig{top:calc(50% - 20px)}}
